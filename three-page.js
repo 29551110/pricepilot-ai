@@ -1,0 +1,30 @@
+(()=>{
+ if(window.pricePilotThreePageReady)return;
+ window.pricePilotThreePageReady=true;
+ const $=id=>document.getElementById(id);
+ const main=document.querySelector('.main'),workspace=document.querySelector('.workspace'),heading=document.querySelector('.heading-row');
+ if(!main||!workspace||!heading||!$('calculate'))return;
+ const page=document.createElement('section');
+ page.id='pricepilotResultsPage';page.hidden=true;
+ page.innerHTML='<div class="pp-page-heading"><div><small>PAGE 3 / 3</small><h1 tabindex="-1">Pricing results &amp; AI advisor</h1><p>Review your recommended price, compare the market, and get advice for your next step.</p></div><button id="ppBackTop" type="button">&larr; Back to inputs</button></div><div class="pp-results-content"></div>';
+ const content=page.querySelector('.pp-results-content');
+ ['.results-advisor-label','.card.result','.card.analysis','#advisorCard','.value-card','.footer-note'].forEach(selector=>{const el=document.querySelector(selector);if(el)content.append(el)});
+ const inputPage=document.createElement('div');inputPage.id='pricepilotInputsPage';
+ const crumb=document.querySelector('.crumb');if(crumb)inputPage.append(crumb);
+ inputPage.append(heading,workspace);
+ const inputCol=workspace.querySelector('.analysis-column-left')||[...workspace.children].find(el=>el.contains($('product')))||workspace.querySelector('section.card');
+ [...workspace.children].forEach(el=>{if(el!==inputCol)el.remove()});
+ workspace.style.display='grid';workspace.style.gridTemplateColumns='minmax(0,1fr)';workspace.style.maxWidth='820px';
+ const nav=document.createElement('div');nav.id='ppPageProgress';
+ const setNav=n=>{nav.className='pp-flow-indicator';nav.setAttribute('aria-label','Page '+n+' of 3');nav.innerHTML='<span class="pp-step active">1 Welcome</span><i></i><span class="pp-step active">2 Product inputs</span><i></i><span class="pp-step '+(n===3?'active':'')+'">3 Results &amp; AI advisor</span>'};
+ main.insertBefore(inputPage,main.firstChild);main.insertBefore(nav,inputPage);main.append(page);
+ const css=document.createElement('style');
+ css.textContent='#pricepilotResultsPage[hidden]{display:none!important}.pp-flow-indicator{display:flex;align-items:center;gap:10px;margin:5px 0 18px;color:#6c858d;font:600 12px Arial}.pp-step{padding:8px 11px;border-radius:20px;background:#e8f0f2}.pp-step.active{background:#d7f3ed;color:#006c70}.pp-flow-indicator i{height:1px;flex:1;background:#d9e5e9}.pp-page-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 0 20px;padding:17px;border:1px solid #cfe3e4;border-radius:13px;background:linear-gradient(110deg,#f8fcfc,#eaf7f4)}.pp-page-heading h1{margin:4px 0;color:#123f49;font:750 clamp(23px,3vw,32px) Arial}.pp-page-heading p{margin:0;color:#617c80;font-size:13px}.pp-page-heading small{color:#087f83;font-weight:800;letter-spacing:1px}.pp-page-heading button{padding:11px 14px;border:1px solid #bcd8d9;border-radius:9px;background:white;color:#075f64;font-weight:700}.pp-results-content{max-width:960px;margin:auto}.pp-results-content .card{margin:0 0 16px}@media(max-width:560px){.pp-page-heading{align-items:flex-start;flex-direction:column}.pp-page-heading button{width:100%}.pp-flow-indicator{gap:5px;font-size:10px}.pp-step{padding:7px}}';
+ document.head.append(css);
+ function show(n,push=true){const isResults=n===3;inputPage.hidden=isResults;page.hidden=!isResults;setNav(n);if(push)history.pushState({pricePilotPage:n},'',location.pathname+location.search+(isResults?'#results':'#inputs'));window.scrollTo({top:0,behavior:'smooth'});if(isResults)page.querySelector('h1')?.focus({preventScroll:true})}
+ $('calculate').addEventListener('click',()=>show(3));
+ $('ppBack')?.addEventListener('click',()=>show(2));
+ $('ppBackTop').addEventListener('click',()=>show(2));
+ window.addEventListener('popstate',()=>show(location.hash==='#results'?3:2,false));
+ show(location.hash==='#results'?3:2,false);
+})();
