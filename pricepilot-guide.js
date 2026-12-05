@@ -20,3 +20,11 @@
  addMascot(document.querySelector('#pricepilotInputsPage .studio-toolbar > div:first-child'));
  addMascot(document.querySelector('#pricepilotResultsPage .pp-page-heading > div:first-child'));
 })();
+
+(()=>{
+ const src='./codex-clipboard-4813f0ca-3796-4a4f-889f-2c1a033262e8.png';
+ const css=document.createElement('style');
+ css.textContent='.pp-floor-mascot{position:sticky;bottom:10px;z-index:4;display:flex;justify-content:flex-end;align-items:flex-end;height:130px;margin:14px 14px 8px;pointer-events:none}.pp-floor-mascot img{width:155px;height:128px;object-fit:contain;animation:ppFloorBob 6s ease-in-out infinite}@keyframes ppFloorBob{0%,8%{opacity:0;transform:translateY(35px)}22%,68%{opacity:1;transform:translateY(0)}82%,100%{opacity:0;transform:translateY(35px)}}@media(max-width:600px){.pp-floor-mascot{height:100px}.pp-floor-mascot img{width:120px;height:98px}}@media(prefers-reduced-motion:reduce){.pp-floor-mascot img{animation:none;opacity:1;transform:none}}';
+ document.head.append(css);
+ ['pricepilotInputsPage','pricepilotResultsPage'].forEach(id=>{const page=document.getElementById(id);if(!page||page.querySelector('.pp-floor-mascot'))return;page.querySelectorAll('.pp-bot-badge').forEach(x=>x.remove());page.querySelectorAll('.pp-mascot-host').forEach(x=>x.classList.remove('pp-mascot-host'));const dock=document.createElement('div');dock.className='pp-floor-mascot';dock.setAttribute('aria-hidden','true');const img=document.createElement('img');img.src=src;img.alt='';img.decoding='async';dock.append(img);page.append(dock)});
+})();
