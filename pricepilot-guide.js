@@ -37,3 +37,6 @@
 
 
 (()=>{const css=document.createElement('style');css.textContent='.pp-floor-mascot img{animation:none!important;opacity:1!important;transform:none!important}';document.head.append(css)})();
+
+
+(()=>{const css=document.createElement('style');css.textContent='.pp-floor-mascot{position:relative!important;bottom:auto!important;z-index:1!important}.pp-floor-mascot img{animation:none!important;opacity:1!important;transform:none!important}';document.head.append(css)})();
